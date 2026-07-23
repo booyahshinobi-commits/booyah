@@ -1,0 +1,699 @@
+/* ============================================
+   ABANDONED - Horror Experience
+   Main Stylesheet
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+    user-select: none;
+}
+
+/* ============================================
+   SCREENS
+   ============================================ */
+
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.3s ease;
+}
+
+.screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.screen:not(.active):not(.hidden) {
+    display: none;
+}
+
+/* ============================================
+   LOADING SCREEN
+   ============================================ */
+
+#loadingScreen {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.game-title {
+    font-size: 5rem;
+    font-weight: 900;
+    letter-spacing: 0.5rem;
+    color: #e0e0e0;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    margin-bottom: 0.5rem;
+    animation: titlePulse 3s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #888;
+    letter-spacing: 0.3rem;
+    margin-bottom: 3rem;
+}
+
+.loading-bar-container {
+    width: 400px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 0 auto 1rem;
+}
+
+.loading-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff6b6b, #ee5a5a);
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+}
+
+.loading-text {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* ============================================
+   MAIN MENU
+   ============================================ */
+
+#mainMenu {
+    background: 
+        radial-gradient(ellipse at center, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.95) 100%),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%23111" width="100" height="100"/><circle fill="%231a1a1a" cx="50" cy="50" r="40"/></svg>');
+    background-size: cover;
+}
+
+.menu-content {
+    text-align: center;
+    max-width: 500px;
+}
+
+.glitch {
+    position: relative;
+    animation: glitch 2s infinite;
+}
+
+@keyframes glitch {
+    0%, 90%, 100% { transform: translate(0); }
+    92% { transform: translate(-2px, 2px); }
+    94% { transform: translate(2px, -2px); }
+    96% { transform: translate(-2px, -2px); }
+    98% { transform: translate(2px, 2px); }
+}
+
+.menu-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.menu-btn {
+    padding: 1rem 3rem;
+    font-size: 1.1rem;
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.menu-btn:hover {
+    border-color: #ff6b6b;
+    background: rgba(255, 107, 107, 0.1);
+    box-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
+}
+
+.menu-btn:hover::before {
+    left: 100%;
+}
+
+.version {
+    color: #444;
+    font-size: 0.8rem;
+    margin-top: 2rem;
+}
+
+/* ============================================
+   SETTINGS MENU
+   ============================================ */
+
+#settingsMenu {
+    background: rgba(0, 0, 0, 0.95);
+}
+
+#settingsMenu .menu-content {
+    max-width: 600px;
+    text-align: left;
+}
+
+#settingsMenu h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.settings-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.settings-section h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: #ff6b6b;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-item label {
+    font-size: 1rem;
+    color: #ccc;
+}
+
+.setting-item select,
+.setting-item input[type="range"] {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 0.5rem;
+    border-radius: 4px;
+}
+
+.setting-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.setting-item input[type="range"] {
+    width: 150px;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.setting-item input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #ff6b6b;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.setting-item input[type="range"]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+.back-btn {
+    margin-top: 1rem;
+    width: 100%;
+}
+
+/* ============================================
+   HUD
+   ============================================ */
+
+#hud {
+    background: transparent;
+    pointer-events: none;
+}
+
+.hud-top {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.objective-tracker {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 1rem 1.5rem;
+    border-left: 3px solid #ff6b6b;
+    backdrop-filter: blur(5px);
+}
+
+.objective-tracker h4 {
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 0.3rem;
+    text-transform: uppercase;
+}
+
+.objective-tracker p {
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.hud-bottom {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.status-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 250px;
+}
+
+.status-bar {
+    position: relative;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.bar-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.health-bar .bar-fill {
+    background: linear-gradient(90deg, #8b0000, #ff4444);
+    width: 100%;
+}
+
+.stamina-bar .bar-fill {
+    background: linear-gradient(90deg, #006400, #44ff44);
+    width: 100%;
+}
+
+.sanity-bar .bar-fill {
+    background: linear-gradient(90deg, #4b0082, #9944ff);
+    width: 100%;
+}
+
+.bar-label {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    color: #fff;
+    text-shadow: 0 0 3px #000;
+    z-index: 1;
+}
+
+.inventory-preview {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.inventory-slot {
+    width: 50px;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    backdrop-filter: blur(3px);
+}
+
+.interaction-prompt {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.interaction-prompt.visible {
+    opacity: 1;
+}
+
+.key-icon {
+    background: #ff6b6b;
+    color: #fff;
+    padding: 0.3rem 0.6rem;
+    border-radius: 3px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.prompt-text {
+    color: #fff;
+    font-size: 1rem;
+}
+
+.flashlight-indicator {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 0.8rem 1.2rem;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    backdrop-filter: blur(3px);
+}
+
+.flashlight-icon {
+    font-size: 1.5rem;
+}
+
+.flashlight-status {
+    color: #44ff44;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.flashlight-status.off {
+    color: #ff4444;
+}
+
+/* ============================================
+   PAUSE MENU
+   ============================================ */
+
+#pauseMenu {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+}
+
+/* ============================================
+   INVENTORY SCREEN
+   ============================================ */
+
+#inventoryScreen {
+    background: rgba(0, 0, 0, 0.95);
+}
+
+.inventory-content {
+    width: 80%;
+    max-width: 1000px;
+    max-height: 80%;
+    overflow-y: auto;
+}
+
+.inventory-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.inv-slot {
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.inv-slot:hover {
+    border-color: #ff6b6b;
+    background: rgba(255, 107, 107, 0.1);
+}
+
+.inv-slot.selected {
+    border-color: #ff6b6b;
+    box-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+}
+
+.item-count {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    font-size: 0.8rem;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 0.2rem 0.4rem;
+    border-radius: 3px;
+}
+
+.item-details {
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 1rem;
+    min-height: 150px;
+}
+
+.quest-log {
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.quest-log h3 {
+    color: #ff6b6b;
+    margin-bottom: 1rem;
+}
+
+#questList {
+    list-style: none;
+}
+
+#questList li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ccc;
+}
+
+#questList li.completed {
+    color: #44ff44;
+    text-decoration: line-through;
+}
+
+.close-inv-btn {
+    margin-top: 1rem;
+    width: 100%;
+}
+
+/* ============================================
+   GAME OVER SCREEN
+   ============================================ */
+
+#gameOverScreen {
+    background: radial-gradient(ellipse at center, #300000 0%, #000000 100%);
+}
+
+.gameover-content {
+    text-align: center;
+}
+
+.death-title {
+    font-size: 5rem;
+    color: #ff4444;
+    text-shadow: 0 0 30px rgba(255, 68, 68, 0.5);
+    margin-bottom: 1rem;
+    animation: deathPulse 2s ease-in-out infinite;
+}
+
+@keyframes deathPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.death-reason {
+    font-size: 1.5rem;
+    color: #888;
+    margin-bottom: 3rem;
+}
+
+/* ============================================
+   MISSION COMPLETE SCREEN
+   ============================================ */
+
+#missionCompleteScreen {
+    background: radial-gradient(ellipse at center, #003000 0%, #000000 100%);
+}
+
+.mission-content {
+    text-align: center;
+}
+
+.mission-content h1 {
+    font-size: 4rem;
+    color: #44ff44;
+    text-shadow: 0 0 30px rgba(68, 255, 68, 0.5);
+    margin-bottom: 1rem;
+}
+
+.mission-name {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 2rem;
+}
+
+.mission-stats {
+    margin-bottom: 3rem;
+    font-size: 1.2rem;
+    color: #ccc;
+}
+
+.mission-stats p {
+    margin: 0.5rem 0;
+}
+
+/* ============================================
+   CANVAS CONTAINER
+   ============================================ */
+
+#canvasContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+#canvasContainer canvas {
+    display: block;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.active {
+    display: flex !important;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ff6b6b;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ee5a5a;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .game-title {
+        font-size: 3rem;
+    }
+    
+    .menu-content {
+        padding: 0 20px;
+    }
+    
+    .hud-bottom {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .status-bars {
+        width: 100%;
+    }
+}

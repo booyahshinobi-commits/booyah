@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABANDONED - Horror Experience</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="screen active">
+        <div class="loading-content">
+            <h1 class="game-title">ABANDONED</h1>
+            <p class="subtitle">A Horror Experience</p>
+            <div class="loading-bar-container">
+                <div class="loading-bar" id="loadingBar"></div>
+            </div>
+            <p class="loading-text" id="loadingText">Initializing...</p>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="mainMenu" class="screen">
+        <div class="menu-content">
+            <h1 class="game-title glitch" data-text="ABANDONED">ABANDONED</h1>
+            <p class="subtitle">A Horror Experience</p>
+            <nav class="menu-nav">
+                <button class="menu-btn" id="newGameBtn">New Game</button>
+                <button class="menu-btn" id="loadGameBtn">Load Game</button>
+                <button class="menu-btn" id="settingsBtn">Settings</button>
+                <button class="menu-btn" id="creditsBtn">Credits</button>
+            </nav>
+            <div class="version">v1.0.0</div>
+        </div>
+    </div>
+
+    <!-- Settings Menu -->
+    <div id="settingsMenu" class="screen">
+        <div class="menu-content">
+            <h2>Settings</h2>
+            <div class="settings-section">
+                <h3>Graphics</h3>
+                <div class="setting-item">
+                    <label>Quality</label>
+                    <select id="qualitySelect">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                        <option value="ultra">Ultra</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>Bloom</label>
+                    <input type="checkbox" id="bloomToggle" checked>
+                </div>
+                <div class="setting-item">
+                    <label>Shadows</label>
+                    <input type="checkbox" id="shadowsToggle" checked>
+                </div>
+                <div class="setting-item">
+                    <label>Fog</label>
+                    <input type="checkbox" id="fogToggle" checked>
+                </div>
+            </div>
+            <div class="settings-section">
+                <h3>Audio</h3>
+                <div class="setting-item">
+                    <label>Master Volume</label>
+                    <input type="range" id="masterVolume" min="0" max="100" value="80">
+                </div>
+                <div class="setting-item">
+                    <label>Music Volume</label>
+                    <input type="range" id="musicVolume" min="0" max="100" value="60">
+                </div>
+                <div class="setting-item">
+                    <label>SFX Volume</label>
+                    <input type="range" id="sfxVolume" min="0" max="100" value="80">
+                </div>
+            </div>
+            <div class="settings-section">
+                <h3>Controls</h3>
+                <div class="setting-item">
+                    <label>Sensitivity</label>
+                    <input type="range" id="sensitivity" min="1" max="10" value="5">
+                </div>
+                <div class="setting-item">
+                    <label>Invert Y</label>
+                    <input type="checkbox" id="invertY">
+                </div>
+            </div>
+            <button class="menu-btn back-btn" id="settingsBackBtn">Back</button>
+        </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud" class="screen hidden">
+        <div class="hud-top">
+            <div class="objective-tracker">
+                <h4>Current Objective</h4>
+                <p id="currentObjective">Escape the room</p>
+            </div>
+        </div>
+        
+        <div class="hud-bottom">
+            <div class="status-bars">
+                <div class="status-bar health-bar">
+                    <div class="bar-fill" id="healthFill"></div>
+                    <span class="bar-label">Health</span>
+                </div>
+                <div class="status-bar stamina-bar">
+                    <div class="bar-fill" id="staminaFill"></div>
+                    <span class="bar-label">Stamina</span>
+                </div>
+                <div class="status-bar sanity-bar">
+                    <div class="bar-fill" id="sanityFill"></div>
+                    <span class="bar-label">Sanity</span>
+                </div>
+            </div>
+            
+            <div class="inventory-preview" id="inventoryPreview">
+                <!-- Quick slots will be populated here -->
+            </div>
+        </div>
+        
+        <div class="interaction-prompt" id="interactionPrompt">
+            <span class="key-icon">E</span>
+            <span class="prompt-text" id="promptText">Interact</span>
+        </div>
+        
+        <div class="flashlight-indicator" id="flashlightIndicator">
+            <span class="flashlight-icon">🔦</span>
+            <span class="flashlight-status" id="flashlightStatus">ON</span>
+        </div>
+    </div>
+
+    <!-- Pause Menu -->
+    <div id="pauseMenu" class="screen">
+        <div class="menu-content">
+            <h2>Paused</h2>
+            <nav class="menu-nav">
+                <button class="menu-btn" id="resumeBtn">Resume</button>
+                <button class="menu-btn" id="saveGameBtn">Save Game</button>
+                <button class="menu-btn" id="loadGamePauseBtn">Load Game</button>
+                <button class="menu-btn" id="settingsPauseBtn">Settings</button>
+                <button class="menu-btn" id="mainMenuPauseBtn">Main Menu</button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Inventory Screen -->
+    <div id="inventoryScreen" class="screen">
+        <div class="inventory-content">
+            <h2>Inventory</h2>
+            <div class="inventory-grid" id="inventoryGrid">
+                <!-- Grid slots will be populated here -->
+            </div>
+            <div class="item-details" id="itemDetails">
+                <p>Select an item to view details</p>
+            </div>
+            <div class="quest-log" id="questLog">
+                <h3>Quest Log</h3>
+                <ul id="questList">
+                    <!-- Quests will be populated here -->
+                </ul>
+            </div>
+            <button class="menu-btn close-inv-btn" id="closeInvBtn">Close (I)</button>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="screen">
+        <div class="gameover-content">
+            <h1 class="death-title">YOU DIED</h1>
+            <p class="death-reason" id="deathReason">Unknown cause</p>
+            <nav class="menu-nav">
+                <button class="menu-btn" id="respawnBtn">Respawn</button>
+                <button class="menu-btn" id="gameOverMainMenuBtn">Main Menu</button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Mission Complete Screen -->
+    <div id="missionCompleteScreen" class="screen">
+        <div class="mission-content">
+            <h1>MISSION COMPLETE</h1>
+            <p class="mission-name" id="missionName">Mission Name</p>
+            <div class="mission-stats">
+                <p>Time: <span id="missionTime">00:00</span></p>
+                <p>Items Found: <span id="itemsFound">0</span></p>
+            </div>
+            <button class="menu-btn" id="continueMissionBtn">Continue</button>
+        </div>
+    </div>
+
+    <!-- Canvas Container -->
+    <div id="canvasContainer"></div>
+
+    <!-- Three.js and dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/PointerLockControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    
+    <!-- Game Modules -->
+    <script type="module" src="main.js"></script>
+</body>
+</html>
